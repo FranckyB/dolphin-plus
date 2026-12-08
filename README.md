@@ -93,6 +93,14 @@ To disable shared-service handling and remove its user-local registration:
 This leaves your ordinary folder MIME preference unchanged. Select stock Dolphin
 in Default Applications as well if you want to revert both choices.
 
+## Running Scripts
+
+When opening a local executable script with **Always ask** selected in the
+confirmation settings, choose **Launch in Terminal** to run it in the configured
+default terminal. It runs from the script's folder. Whether the terminal stays
+open after the script finishes depends on the terminal's configuration.
+Non-executable or remote scripts continue to open in their associated application.
+
 ## Tabs and Type-to-Find
 
 Opening a new tab, including middle-clicking a folder, switches to that tab.
@@ -180,15 +188,18 @@ Sibling browsing supports local folders, preserves displayed symlink paths, and
 uses natural, case-insensitive folder order. Newly entered folders use natural
 filename order rather than the original pane's sorting/filter. Hidden folders
 and hidden images are skipped; scanning is non-recursive and stops at the
-parent's ends without wrapping. Unreadable folders report an error and stop the
+parent's ends without wrapping. Folder notifications overlay the image and
+disappear after three seconds. Unreadable folders report an error and stop the
 search. Remote/search/mixed-folder lists retain in-list navigation only.
 
 There is one viewer per pane. Each image list is a snapshot. Closing in another
 folder loads it in the original pane and clears its name filter so the image can
 be selected. Returning to the original folder does not reload it; a name filter
-hiding the returned image is cleared. Removed images are not selected. Manually
-changing the originating folder cancels its viewer; closing its tab also destroys
-it. Home/End, replacing the image list, and closing cancel a pending sibling search.
+hiding the returned image is cleared. Removed images are not selected. Changing
+the originating pane's folder leaves the viewer open; closing it then leaves the
+pane's current folder unchanged. You can switch back to Dolphin Plus while the
+viewer remains visible. Closing its tab destroys the viewer. Home/End, replacing
+the image list, and closing cancel a pending sibling search.
 The filename and position appear in the normal window title.
 
 **Open With** still uses external applications. Unsupported files, multi-file

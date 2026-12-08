@@ -25,6 +25,7 @@
 
 #include <KActionCollection>
 #include <KApplicationTrader>
+#include <KAuthorized>
 #include <KFileItemActions>
 #include <KFilePlacesModel>
 #include <KIO/JobUiDelegateFactory>
@@ -33,6 +34,8 @@
 #include <KLocalizedString>
 #include <KProtocolManager>
 #include <KShell>
+#include <KTerminalLauncherJob>
+#include <KUrlAuthorized>
 #include <kio_version.h>
 
 #ifndef QT_NO_ACCESSIBILITY
@@ -40,16 +43,21 @@
 #endif
 #include <QApplication>
 #include <QDesktopServices>
+#include <QDialog>
+#include <QDialogButtonBox>
 #include <QDropEvent>
 #include <QFileInfo>
 #include <QGridLayout>
 #include <QGuiApplication>
+#include <QHBoxLayout>
+#include <QLabel>
 #include <QRegularExpression>
 #include <QScrollBar>
 #include <QStyle>
 #include <QTimer>
 #include <QUrl>
 #include <QUrlQuery>
+#include <QVBoxLayout>
 
 bool isSearchUrl(const QUrl &url)
 {
@@ -161,13 +169,6 @@ DolphinViewContainer::DolphinViewContainer(const QUrl &url, QWidget *parent)
     connect(m_view, &DolphinView::writeStateChanged, this, &DolphinViewContainer::writeStateChanged);
     connect(m_view, &DolphinView::requestItemInfo, this, &DolphinViewContainer::showItemInfo);
     connect(m_view, &DolphinView::itemActivated, this, &DolphinViewContainer::slotItemActivated);
-    connect(m_view, &DolphinView::urlChanged, this, [this]() {
-        if (m_imageViewer) {
-            m_imageViewer->disconnect(this);
-            m_imageViewer->close();
-            m_imageViewer = nullptr;
-        }
-    });
     connect(m_view, &DolphinView::fileMiddleClickActivated, this, &DolphinViewContainer::slotfileMiddleClickActivated);
     connect(m_view, &DolphinView::itemsActivated, this, &DolphinViewContainer::slotItemsActivated);
     connect(m_view, &DolphinView::redirection, this, &DolphinViewContainer::redirect);
@@ -834,9 +835,9 @@ void DolphinViewContainer::slotItemActivated(const KFileItem &item)
         if (images.contains(item.url())) {
             if (!m_imageViewer) {
                 m_imageViewer = new DolphinImageViewer(this);
-                const QUrl originUrl = m_view->url();
-                connect(m_imageViewer, &DolphinImageViewer::returnToFileRequested, this, [this, originUrl](const QUrl &imageUrl, const QUrl &directory) {
+                connect(m_imageViewer, &DolphinImageViewer::returnToFileRequested, this, [this](const QUrl &imageUrl, const QUrl &directory) {
                     m_imageViewer = nullptr;
+                    const QUrl originUrl = m_imageViewerOriginUrl;
                     if (m_view->url() != originUrl) {
                         return;
                     }
@@ -874,6 +875,7 @@ void DolphinViewContainer::slotItemActivated(const KFileItem &item)
                 });
             }
             if (m_imageViewer->setImages(images, item.url(), m_view->url())) {
+                m_imageViewerOriginUrl = m_view->url();
                 m_imageViewer->showViewer();
                 return;
             }
@@ -882,12 +884,90 @@ void DolphinViewContainer::slotItemActivated(const KFileItem &item)
         }
     }
 
-    KIO::OpenUrlJob *job = new KIO::OpenUrlJob(item.targetUrl(), item.mimetype());
-    // Auto*Warning*Handling, errors are put in a KMessageWidget by us in slotOpenUrlFinished.
-    job->setUiDelegate(KIO::createDefaultJobUiDelegate(KJobUiDelegate::AutoWarningHandlingEnabled, this));
-    job->setShowOpenOrExecuteDialog(true);
-    connect(job, &KIO::OpenUrlJob::finished, this, &DolphinViewContainer::slotOpenUrlFinished);
-    job->start();
+    const QUrl target = item.targetUrl();
+    const QString mimeName = item.mimetype();
+    const auto openItem = [this, target, mimeName](bool ask, bool execute) {
+        auto *job = new KIO::OpenUrlJob(target, mimeName);
+        job->setUiDelegate(KIO::createDefaultJobUiDelegate(KJobUiDelegate::AutoWarningHandlingEnabled, this));
+        job->setShowOpenOrExecuteDialog(ask);
+        job->setRunExecutables(execute);
+        connect(job, &KIO::OpenUrlJob::finished, this, &DolphinViewContainer::slotOpenUrlFinished);
+        job->start();
+    };
+
+    const QMimeType mimeType = item.currentMimeType();
+    const KConfigGroup scriptConfig(KSharedConfig::openConfig(QStringLiteral("kiorc")), QStringLiteral("Executable scripts"));
+    const bool textScript = !mimeType.inherits(QStringLiteral("application/x-desktop")) && mimeType.inherits(QStringLiteral("application/x-executable"))
+        && (mimeType.inherits(QStringLiteral("text/plain")) || mimeType.name().startsWith(QLatin1String("text/")));
+    if (!textScript || !target.isLocalFile() || !QFileInfo(target.toLocalFile()).isExecutable()
+        || scriptConfig.readEntry("behaviourOnLaunch", "alwaysAsk") != QLatin1String("alwaysAsk") || !KAuthorized::authorize(KAuthorized::SHELL_ACCESS)
+        || !KUrlAuthorized::authorizeUrlAction(QStringLiteral("open"), QUrl(), target)) {
+        openItem(true, false);
+        return;
+    }
+
+    auto *dialog = new QDialog(this);
+    dialog->setObjectName(QStringLiteral("executableScriptDialog"));
+    dialog->setAttribute(Qt::WA_DeleteOnClose);
+    dialog->setWindowTitle(i18nc("@title:window", "Open Executable Script"));
+    dialog->setWindowModality(Qt::WindowModal);
+    auto *layout = new QVBoxLayout(dialog);
+    auto *label = new QLabel(i18nc("@info", "What do you wish to do with this file?"), dialog);
+    layout->addWidget(label);
+    auto *fileLayout = new QHBoxLayout;
+    auto *iconLabel = new QLabel(dialog);
+    iconLabel->setPixmap(QIcon::fromTheme(item.iconName()).pixmap(48, 48));
+    fileLayout->addWidget(iconLabel);
+    auto *fileDetails = new QVBoxLayout;
+    auto *fileLabel = new QLabel(item.text(), dialog);
+    fileLabel->setTextFormat(Qt::PlainText);
+    fileDetails->addWidget(fileLabel);
+    auto *mimeLabel = new QLabel(mimeType.comment(), dialog);
+    mimeLabel->setForegroundRole(QPalette::PlaceholderText);
+    fileDetails->addWidget(mimeLabel);
+    fileLayout->addLayout(fileDetails);
+    fileLayout->addStretch();
+    layout->addLayout(fileLayout);
+    auto *buttons = new QDialogButtonBox(QDialogButtonBox::Cancel, dialog);
+    auto service = KApplicationTrader::preferredService(mimeName);
+    if (!service) {
+        service = KApplicationTrader::preferredService(QStringLiteral("text/plain"));
+    }
+    auto *openButton = buttons->addButton(service ? i18nc("@action:button", "Open with %1", service->name()) : i18nc("@action:button", "Open in Application"),
+                                          QDialogButtonBox::ActionRole);
+    auto *launchButton = buttons->addButton(i18nc("@action:button", "Launch"), QDialogButtonBox::ActionRole);
+    auto *terminalButton = buttons->addButton(i18nc("@action:button", "Launch in Terminal"), QDialogButtonBox::ActionRole);
+    openButton->setIcon(QIcon::fromTheme(service ? service->icon() : QStringLiteral("document-preview")));
+    launchButton->setIcon(QIcon::fromTheme(QStringLiteral("system-run")));
+    terminalButton->setIcon(QIcon::fromTheme(QStringLiteral("utilities-terminal")));
+    openButton->setObjectName(QStringLiteral("openScript"));
+    launchButton->setObjectName(QStringLiteral("launchScript"));
+    terminalButton->setObjectName(QStringLiteral("launchScriptInTerminal"));
+    layout->addWidget(buttons);
+    buttons->button(QDialogButtonBox::Cancel)->setFocus();
+    connect(buttons, &QDialogButtonBox::rejected, dialog, &QDialog::reject);
+    connect(openButton, &QPushButton::clicked, dialog, [dialog, openItem] {
+        dialog->accept();
+        openItem(false, false);
+    });
+    connect(launchButton, &QPushButton::clicked, dialog, [dialog, openItem] {
+        dialog->accept();
+        openItem(false, true);
+    });
+    connect(terminalButton, &QPushButton::clicked, dialog, [this, dialog, target] {
+        dialog->accept();
+        const QString path = target.toLocalFile();
+        if (!QFileInfo(path).isExecutable() || !KAuthorized::authorize(KAuthorized::SHELL_ACCESS)
+            || !KUrlAuthorized::authorizeUrlAction(QStringLiteral("open"), QUrl(), target)) {
+            showErrorMessage(i18nc("@info", "The script cannot be executed: %1", path));
+            return;
+        }
+        auto *job = new KTerminalLauncherJob(KShell::quoteArg(path), this);
+        job->setWorkingDirectory(QFileInfo(path).absolutePath());
+        connect(job, &KJob::result, this, &DolphinViewContainer::slotOpenUrlFinished);
+        job->start();
+    });
+    dialog->open();
 }
 
 void DolphinViewContainer::slotfileMiddleClickActivated(const KFileItem &item)

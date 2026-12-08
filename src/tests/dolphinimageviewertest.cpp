@@ -23,6 +23,7 @@
 #include <QImageReader>
 #include <QMimeDatabase>
 #include <QPainter>
+#include <QScreen>
 #include <QSignalSpy>
 #include <QStandardPaths>
 #include <QTemporaryDir>
@@ -149,6 +150,7 @@ private Q_SLOTS:
         QVERIFY(!message->isHidden());
         QCOMPARE(message->messageType(), KMessageWidget::Error);
         QVERIFY(message->text().contains(QStringLiteral("missing.png")));
+        QVERIFY(!viewer.findChild<QTimer *>(QStringLiteral("viewer_navigation_message_timer"))->isActive());
     }
 
     void testExr()
@@ -333,6 +335,66 @@ private Q_SLOTS:
         QCOMPARE(viewer.currentUrl(), last);
         QTest::keyClick(&viewer, Qt::Key_F);
         QCOMPARE(viewer.currentUrl(), first);
+    }
+
+    void testFolderNotificationOverlay_data()
+    {
+        QTest::addColumn<bool>("fullscreen");
+        QTest::newRow("windowed") << false;
+        QTest::newRow("fullscreen") << true;
+    }
+
+    void testFolderNotificationOverlay()
+    {
+        QFETCH(bool, fullscreen);
+        QTemporaryDir directory;
+        QDir root(directory.path());
+        QVERIFY(root.mkdir(QStringLiteral("folder 1")));
+        QVERIFY(root.mkdir(QStringLiteral("folder 2")));
+        QImage image(800, 600, QImage::Format_RGB32);
+        image.fill(Qt::cyan);
+        const QUrl first = QUrl::fromLocalFile(directory.filePath(QStringLiteral("folder 1/image.png")));
+        const QUrl second = QUrl::fromLocalFile(directory.filePath(QStringLiteral("folder 2/image.png")));
+        QVERIFY(image.save(first.toLocalFile()));
+        QVERIFY(image.save(second.toLocalFile()));
+
+        DolphinImageViewer viewer;
+        viewer.setAttribute(Qt::WA_DeleteOnClose, false);
+        QVERIFY(viewer.setImages({first}, first, first.adjusted(QUrl::RemoveFilename)));
+        viewer.resize(640, 480);
+        viewer.showViewer();
+        if (fullscreen) {
+            viewer.actionCollection()->action(QStringLiteral("viewer_fullscreen"))->trigger();
+            QTRY_COMPARE(viewer.size(), viewer.screen()->geometry().size());
+        }
+        auto *part = viewer.findChild<KParts::ReadOnlyPart *>();
+        QVERIFY(part);
+        QTRY_VERIFY(part->widget()->isVisible());
+        QTRY_COMPARE(part->widget()->size(), viewer.size());
+        const QRect imageGeometry = part->widget()->geometry();
+        auto *message = viewer.findChild<KMessageWidget *>(QString(), Qt::FindDirectChildrenOnly);
+        auto *timer = viewer.findChild<QTimer *>(QStringLiteral("viewer_navigation_message_timer"));
+        QVERIFY(message);
+        QVERIFY(timer);
+        auto *next = viewer.actionCollection()->action(QStringLiteral("viewer_next"));
+        auto *previousFolder = viewer.actionCollection()->action(QStringLiteral("viewer_previous_sibling"));
+        next->trigger();
+        QTRY_COMPARE(viewer.currentUrl(), second);
+        QVERIFY(message->isVisible());
+        QVERIFY(!message->isCloseButtonVisible());
+        QCOMPARE(part->widget()->geometry(), imageGeometry);
+        QVERIFY(viewer.rect().contains(message->geometry()));
+        QCOMPARE(timer->interval(), 3000);
+        QVERIFY(timer->isActive());
+
+        QTimer::singleShot(1000, previousFolder, &QAction::trigger);
+        QTRY_COMPARE(viewer.currentUrl(), first);
+        QCOMPARE(message->text(), QStringLiteral("Now viewing folder: folder 1"));
+        QElapsedTimer elapsed;
+        elapsed.start();
+        QTRY_VERIFY_WITH_TIMEOUT(message->isHidden(), 4000);
+        QVERIFY(elapsed.elapsed() >= 2800);
+        QCOMPARE(part->widget()->geometry(), imageGeometry);
     }
 
     void testSiblingImageNavigation_data()
@@ -842,7 +904,7 @@ private Q_SLOTS:
         QCOMPARE(viewer->currentUrl(), valid);
         QTRY_COMPARE(viewer->grab().toImage().pixelColor(viewer->rect().center()), QColor(Qt::blue));
         delete owner;
-        QVERIFY(viewer.isNull());
+        QTRY_VERIFY(viewer.isNull());
     }
 };
 

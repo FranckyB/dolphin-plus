@@ -56,8 +56,14 @@ void sortNaturally(QStringList &names)
 }
 
 DolphinImageViewer::DolphinImageViewer(QWidget *parent)
-    : QWidget(parent, Qt::Window)
+    : QWidget(nullptr, Qt::Window)
 {
+    if (parent) {
+        connect(parent, &QObject::destroyed, this, [this]() {
+            hide();
+            deleteLater();
+        });
+    }
     setObjectName(QStringLiteral("dolphin_image_viewer"));
     setAttribute(Qt::WA_DeleteOnClose);
     setWindowTitle(i18nc("@title:window", "Image Viewer - Dolphin Plus"));
@@ -81,7 +87,12 @@ DolphinImageViewer::DolphinImageViewer(QWidget *parent)
     m_navigationMessage = new KMessageWidget(this);
     m_navigationMessage->setWordWrap(true);
     m_navigationMessage->hide();
-    layout->addWidget(m_navigationMessage);
+    m_navigationMessageTimer = new QTimer(this);
+    m_navigationMessageTimer->setObjectName(QStringLiteral("viewer_navigation_message_timer"));
+    m_navigationMessageTimer->setSingleShot(true);
+    m_navigationMessageTimer->setTimerType(Qt::PreciseTimer);
+    m_navigationMessageTimer->setInterval(3000);
+    connect(m_navigationMessageTimer, &QTimer::timeout, m_navigationMessage, &QWidget::hide);
 
     const auto metadata = KPluginMetaData::findPluginById(QStringLiteral("kf6/parts"), QStringLiteral("gvpart"));
     const auto result = KPluginFactory::instantiatePlugin<KParts::ReadOnlyPart>(metadata, this);
@@ -348,6 +359,7 @@ void DolphinImageViewer::syncZoomActions()
 void DolphinImageViewer::resizeEvent(QResizeEvent *event)
 {
     QWidget::resizeEvent(event);
+    updateNavigationMessageGeometry();
     QTimer::singleShot(0, this, &DolphinImageViewer::applyZoomMode);
 }
 
@@ -534,11 +546,26 @@ void DolphinImageViewer::updateNavigationActions()
 
 void DolphinImageViewer::showNavigationMessage(const QString &text, bool error)
 {
+    m_navigationMessageTimer->stop();
     m_navigationMessage->setMessageType(error ? KMessageWidget::Error : KMessageWidget::Information);
+    m_navigationMessage->setCloseButtonVisible(error);
     m_navigationMessage->setText(text);
+    updateNavigationMessageGeometry();
     m_navigationMessage->show();
-    QTimer::singleShot(0, this, &DolphinImageViewer::applyZoomMode);
+    m_navigationMessage->raise();
+    if (!error) {
+        m_navigationMessageTimer->start();
+    }
     updateNavigationActions();
+}
+
+void DolphinImageViewer::updateNavigationMessageGeometry()
+{
+    constexpr int margin = 12;
+    const int availableWidth = qMax(1, width() - 2 * margin);
+    const int messageWidth = qMin(availableWidth, m_navigationMessage->sizeHint().width());
+    const int messageHeight = qMax(m_navigationMessage->sizeHint().height(), m_navigationMessage->heightForWidth(messageWidth));
+    m_navigationMessage->setGeometry((width() - messageWidth) / 2, margin, messageWidth, messageHeight);
 }
 
 void DolphinImageViewer::navigateSibling(bool next, bool selectLast)
@@ -746,6 +773,10 @@ bool DolphinImageViewer::eventFilter(QObject *watched, QEvent *event)
         break;
     default:
         break;
+    }
+
+    if ((widget == m_navigationMessage || m_navigationMessage->isAncestorOf(widget))) {
+        return QWidget::eventFilter(watched, event);
     }
 
     if (event->type() == QEvent::MouseButtonDblClick && static_cast<QMouseEvent *>(event)->button() == Qt::LeftButton) {

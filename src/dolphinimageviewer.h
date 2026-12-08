@@ -70,6 +70,7 @@ private:
     void cancelSiblingNavigation();
     void updateNavigationActions();
     void showNavigationMessage(const QString &text, bool error = false);
+    void updateNavigationMessageGeometry();
     void openCurrentImage();
     void triggerPartAction(const char *name);
     void configureViewer();
@@ -84,6 +85,7 @@ private:
     bool m_cursorHidden = false;
     KActionCollection *m_actions = nullptr;
     KMessageWidget *m_navigationMessage = nullptr;
+    QTimer *m_navigationMessageTimer = nullptr;
     QPointer<KIO::ListJob> m_siblingJob;
     QPointer<KIO::CopyJob> m_trashJob;
     QList<QUrl> m_siblingFolders;

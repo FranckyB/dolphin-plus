@@ -492,6 +492,9 @@ protected:
 private:
     QGridLayout *m_topLayout;
     QPointer<DolphinImageViewer> m_imageViewer;
+    QUrl m_imageViewerOriginUrl;
+
+    friend class DolphinMainWindowTest;
 
     /**
      * The internal UrlNavigator which is never visible to the user.

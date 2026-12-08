@@ -456,7 +456,9 @@ The shared action factory also exposes configurable `viewer_first`/`viewer_last`
 Sibling searches use asynchronous KIO listings, natural case-insensitive folder
 and filename order, and preserve displayed symlink paths. They skip hidden entries
 and folders without supported images, never recurse or wrap, and stop with a
-nonmodal message at errors or the outer boundary. The original displayed order
+nonmodal message at errors or the outer boundary. Informational messages appear
+over the image for three seconds; errors remain until dismissed or navigation.
+The original displayed order
 and filter are used for the initial snapshot; entering any sibling creates a new
 natural-filename snapshot without the originating pane's filter. Root, hidden,
 remote, search, and mixed-folder source lists do not enable sibling traversal.
@@ -468,9 +470,11 @@ Enter, Escape, left double-click, or the window close button return to the origi
 pane. A different destination is loaded once with deferred current-item and exact
 selection requests; its name filter is cleared. Same-folder return selects and
 reveals without a reload, clearing a name filter only if it hides the image.
-A pane reuses its viewer when another image is activated. Manual location changes
-cancel that session, and pane/tab destruction also destroys its viewer. Deleted
-local files do not replace the selection or navigate the pane.
+A pane reuses its viewer when another image is activated, even after a manual
+location change. The viewer is an independent window, but pane/tab destruction
+still destroys it. Closing it after the pane has moved elsewhere leaves that
+location and selection alone. Deleted local files do not replace the selection
+or navigate the pane.
 
 Delete or **Move to Trash** in the context menu sends the current image to Trash
 without confirmation. The configurable `viewer_trash` action disables key repeat

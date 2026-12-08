@@ -33,10 +33,12 @@
 
 #include <KActionCollection>
 #include <KConfig>
+#include <KConfigGroup>
 #include <KConfigGui>
 #include <KFileItem>
 #include <KIO/ListJob>
 #include <KProtocolManager>
+#include <KSharedConfig>
 #include <KStandardAction>
 
 #include <KMessageWidget>
@@ -68,9 +70,11 @@
 #include <QTimer>
 #include <QToolButton>
 #include <QUrlQuery>
+#include <QWindow>
 
 #include "testhelpers.h"
 
+#include <algorithm>
 #include <set>
 #include <unordered_set>
 
@@ -128,6 +132,7 @@ private Q_SLOTS:
     void testImageViewerSiblingReturn();
     void testImageViewerCancellation();
     void testImageViewerRemovedFileAndTabClosure();
+    void testExecutableScriptTerminal();
     void testOpenFiles();
     void testAccessibilityTree();
     void testAutoSaveSession();
@@ -2268,10 +2273,18 @@ void DolphinMainWindowTest::testImageViewerReturn()
     QSignalSpy reloads(view, &DolphinView::directoryLoadingStarted);
     QVERIFY(view->selectAndRevealUrl(images.first().url()));
     Q_EMIT view->itemActivated(images.first());
-    QPointer<DolphinImageViewer> viewer = origin->findChild<DolphinImageViewer *>();
+    QPointer<DolphinImageViewer> viewer = origin->m_imageViewer;
     QVERIFY(viewer);
     QCOMPARE(viewer->currentUrl(), images.first().url());
     QTRY_VERIFY(viewer->isActiveWindow());
+    QVERIFY(viewer->windowHandle());
+    QVERIFY(!viewer->windowHandle()->transientParent());
+    m_mainWindow->QWidget::activateWindow();
+    QTRY_COMPARE(QGuiApplication::focusWindow(), m_mainWindow->windowHandle());
+    QVERIFY(viewer->isVisible());
+    viewer->activateWindow();
+    QTRY_COMPARE(QGuiApplication::focusWindow(), viewer->windowHandle());
+    viewer->setFocus();
     QTest::keyClick(viewer, Qt::Key_Right);
     QCOMPARE(viewer->currentUrl(), images.at(1).url());
     secondary->setActive(true);
@@ -2334,7 +2347,7 @@ void DolphinMainWindowTest::testImageViewerSiblingReturn()
     QTRY_COMPARE(view->itemsCount(), 1);
     QVERIFY(view->selectAndRevealUrl(first));
     Q_EMIT view->itemActivated(KFileItem(first));
-    QPointer<DolphinImageViewer> viewer = origin->findChild<DolphinImageViewer *>();
+    QPointer<DolphinImageViewer> viewer = origin->m_imageViewer;
     QVERIFY(viewer);
     viewer->actionCollection()->action(QStringLiteral("viewer_next"))->trigger();
     QTRY_COMPARE(viewer->currentUrl(), second);
@@ -2384,19 +2397,42 @@ void DolphinMainWindowTest::testImageViewerCancellation()
     QImage image(80, 60, QImage::Format_RGB32);
     image.fill(Qt::blue);
     QVERIFY(image.save(directory.filePath(QStringLiteral("image.png"))));
+    QVERIFY(image.save(directory.filePath(QStringLiteral("other/another.png"))));
     m_mainWindow->openDirectories({directory.url()}, false);
     auto *origin = m_mainWindow->activeViewContainer();
     auto *view = origin->view();
     QTRY_COMPARE(view->itemsCount(), 2);
     const KFileItem item(QUrl::fromLocalFile(directory.filePath(QStringLiteral("image.png"))));
     Q_EMIT view->itemActivated(item);
-    QPointer<DolphinImageViewer> viewer = origin->findChild<DolphinImageViewer *>();
+    QPointer<DolphinImageViewer> viewer = origin->m_imageViewer;
     QVERIFY(viewer);
     QSignalSpy returned(origin, &DolphinViewContainer::imageViewerReturnRequested);
     origin->setUrl(QUrl::fromLocalFile(directory.filePath(QStringLiteral("other"))));
-    QTRY_VERIFY(viewer.isNull());
+    QVERIFY(viewer);
+    QVERIFY(viewer->isVisible());
     QCOMPARE(returned.count(), 0);
-    QVERIFY(view->selectedItems().isEmpty());
+    QCOMPARE(viewer->currentUrl(), item.url());
+
+    QTRY_COMPARE(view->itemsCount(), 1);
+    const KFileItem another(QUrl::fromLocalFile(directory.filePath(QStringLiteral("other/another.png"))));
+    Q_EMIT view->itemActivated(another);
+    QCOMPARE(origin->m_imageViewer.data(), viewer.data());
+    QCOMPARE(viewer->currentUrl(), another.url());
+    viewer->close();
+    QTRY_VERIFY(viewer.isNull());
+    QCOMPARE(returned.count(), 1);
+    QTRY_COMPARE(view->selectedItems().urlList(), QList<QUrl>{another.url()});
+
+    Q_EMIT view->itemActivated(another);
+    viewer = origin->m_imageViewer;
+    QVERIFY(viewer);
+    QTRY_COMPARE(viewer->grab().toImage().pixelColor(viewer->rect().center()), QColor(Qt::blue));
+    origin->setUrl(directory.url());
+    QVERIFY(viewer->isVisible());
+    viewer->close();
+    QTRY_VERIFY(viewer.isNull());
+    QCOMPARE(returned.count(), 1);
+    QCOMPARE(origin->url(), directory.url());
 }
 
 void DolphinMainWindowTest::testImageViewerRemovedFileAndTabClosure()
@@ -2419,10 +2455,10 @@ void DolphinMainWindowTest::testImageViewerRemovedFileAndTabClosure()
     QTRY_COMPARE(view->itemsCount(), 3);
     QVERIFY(view->selectAndRevealUrl(first));
     Q_EMIT view->itemActivated(KFileItem(first));
-    QPointer<DolphinImageViewer> viewer = origin->findChild<DolphinImageViewer *>();
+    QPointer<DolphinImageViewer> viewer = origin->m_imageViewer;
     QVERIFY(viewer);
     Q_EMIT view->itemActivated(KFileItem(second));
-    QCOMPARE(origin->findChildren<DolphinImageViewer *>().count(), 1);
+    QCOMPARE(origin->m_imageViewer.data(), viewer.data());
     QCOMPARE(viewer->currentUrl(), second);
     QTRY_VERIFY(viewer->isActiveWindow());
     QVERIFY(QFile::remove(second.toLocalFile()));
@@ -2431,12 +2467,127 @@ void DolphinMainWindowTest::testImageViewerRemovedFileAndTabClosure()
     QCOMPARE(view->selectedItems().urlList(), QList<QUrl>{first});
 
     Q_EMIT view->itemActivated(KFileItem(first));
-    viewer = origin->findChild<DolphinImageViewer *>();
+    viewer = origin->m_imageViewer;
     QVERIFY(viewer);
     m_mainWindow->m_tabWidget->openNewActivatedTab(QUrl::fromLocalFile(directory.filePath(QStringLiteral("other"))));
     m_mainWindow->m_tabWidget->closeTab(0);
     QTRY_VERIFY(viewer.isNull());
     QCOMPARE(m_mainWindow->m_tabWidget->count(), 1);
+}
+
+void DolphinMainWindowTest::testExecutableScriptTerminal()
+{
+    TestDir dir;
+    const QString scriptPath = dir.filePath(QStringLiteral("script ' $; test.sh"));
+    const QString terminalPath = dir.filePath(QStringLiteral("fake-terminal"));
+    const QString resultPath = dir.filePath(QStringLiteral("result"));
+    const QString terminalResultPath = dir.filePath(QStringLiteral("terminal-result"));
+    dir.createFile(scriptPath, "#!/bin/sh\nprintf '%s' \"$PWD\" > \"$DOLPHINPLUS_SCRIPT_TEST_RESULT\"\n");
+    dir.createFile(terminalPath, "#!/bin/sh\nprintf '%s' \"$1\" > \"$DOLPHINPLUS_TERMINAL_TEST_RESULT\"\nshift\nexec \"$@\"\n");
+    QVERIFY(QFile::setPermissions(scriptPath, QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner));
+    QVERIFY(QFile::setPermissions(terminalPath, QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner));
+
+    KConfigGroup scripts(KSharedConfig::openConfig(QStringLiteral("kiorc")), QStringLiteral("Executable scripts"));
+    KConfigGroup terminal(KSharedConfig::openConfig(), QStringLiteral("General"));
+    const bool hadScriptPreference = scripts.hasKey("behaviourOnLaunch");
+    const QString oldScriptPreference = scripts.readEntry("behaviourOnLaunch", QString());
+    const bool hadTerminalApplication = terminal.hasKey("TerminalApplication");
+    const QString oldTerminalApplication = terminal.readEntry("TerminalApplication", QString());
+    const bool hadTerminalService = terminal.hasKey("TerminalService");
+    const QString oldTerminalService = terminal.readEntry("TerminalService", QString());
+    const QByteArray oldResult = qgetenv("DOLPHINPLUS_SCRIPT_TEST_RESULT");
+    const QByteArray oldTerminalResult = qgetenv("DOLPHINPLUS_TERMINAL_TEST_RESULT");
+    const auto restore = qScopeGuard([&] {
+        if (hadScriptPreference) {
+            scripts.writeEntry("behaviourOnLaunch", oldScriptPreference);
+        } else {
+            scripts.deleteEntry("behaviourOnLaunch");
+        }
+        if (hadTerminalApplication) {
+            terminal.writeEntry("TerminalApplication", oldTerminalApplication);
+        } else {
+            terminal.deleteEntry("TerminalApplication");
+        }
+        if (hadTerminalService) {
+            terminal.writeEntry("TerminalService", oldTerminalService);
+        } else {
+            terminal.deleteEntry("TerminalService");
+        }
+        scripts.sync();
+        terminal.sync();
+        qputenv("DOLPHINPLUS_SCRIPT_TEST_RESULT", oldResult);
+        qputenv("DOLPHINPLUS_TERMINAL_TEST_RESULT", oldTerminalResult);
+    });
+    scripts.writeEntry("behaviourOnLaunch", "alwaysAsk");
+    scripts.sync();
+    terminal.writeEntry("TerminalApplication", terminalPath);
+    terminal.deleteEntry("TerminalService");
+    terminal.sync();
+    qputenv("DOLPHINPLUS_SCRIPT_TEST_RESULT", QFile::encodeName(resultPath));
+    qputenv("DOLPHINPLUS_TERMINAL_TEST_RESULT", QFile::encodeName(terminalResultPath));
+
+    m_mainWindow->openDirectories({dir.url()}, false);
+    m_mainWindow->show();
+    auto *container = m_mainWindow->activeViewContainer();
+    const KFileItem item(QUrl::fromLocalFile(scriptPath));
+    const auto activate = [&] {
+        return QMetaObject::invokeMethod(container, "slotItemActivated", Qt::DirectConnection, Q_ARG(KFileItem, item));
+    };
+
+    QVERIFY(activate());
+    QPointer<QDialog> dialog = container->findChild<QDialog *>(QStringLiteral("executableScriptDialog"));
+    QVERIFY(dialog);
+    QVERIFY(dialog->findChild<QPushButton *>(QStringLiteral("openScript")));
+    QVERIFY(dialog->findChild<QPushButton *>(QStringLiteral("launchScript")));
+    QVERIFY(dialog->findChild<QPushButton *>(QStringLiteral("launchScriptInTerminal")));
+    dialog->reject();
+    QTRY_VERIFY(dialog.isNull());
+    QVERIFY(!QFile::exists(resultPath));
+    QVERIFY(!QFile::exists(terminalResultPath));
+
+    QVERIFY(activate());
+    dialog = container->findChild<QDialog *>(QStringLiteral("executableScriptDialog"));
+    QVERIFY(dialog);
+    dialog->findChild<QPushButton *>(QStringLiteral("launchScriptInTerminal"))->click();
+    QTRY_VERIFY(QFile::exists(resultPath));
+    QFile result(resultPath);
+    QVERIFY(result.open(QIODevice::ReadOnly));
+    QCOMPARE(QString::fromUtf8(result.readAll()), dir.path());
+    QFile terminalResult(terminalResultPath);
+    QVERIFY(terminalResult.open(QIODevice::ReadOnly));
+    QCOMPARE(terminalResult.readAll(), QByteArray("-e"));
+    QTRY_VERIFY(dialog.isNull());
+
+    QVERIFY(QFile::remove(resultPath));
+    QVERIFY(QFile::remove(terminalResultPath));
+    QVERIFY(activate());
+    dialog = container->findChild<QDialog *>(QStringLiteral("executableScriptDialog"));
+    QVERIFY(dialog);
+    dialog->findChild<QPushButton *>(QStringLiteral("launchScript"))->click();
+    QTRY_VERIFY(QFile::exists(resultPath));
+    QVERIFY(!QFile::exists(terminalResultPath));
+    QTRY_VERIFY(dialog.isNull());
+
+    QVERIFY(QFile::remove(resultPath));
+    QVERIFY(activate());
+    dialog = container->findChild<QDialog *>(QStringLiteral("executableScriptDialog"));
+    QVERIFY(dialog);
+    QVERIFY(QFile::setPermissions(scriptPath, QFileDevice::ReadOwner | QFileDevice::WriteOwner));
+    dialog->findChild<QPushButton *>(QStringLiteral("launchScriptInTerminal"))->click();
+    QTRY_VERIFY(dialog.isNull());
+    QVERIFY(!QFile::exists(resultPath));
+    QVERIFY(!QFile::exists(terminalResultPath));
+    const auto messages = container->findChildren<KMessageWidget *>();
+    QVERIFY(std::any_of(messages.cbegin(), messages.cend(), [](const KMessageWidget *message) {
+        return message->messageType() == KMessageWidget::Error && message->text().contains(QStringLiteral("cannot be executed"));
+    }));
+    QVERIFY(QFile::setPermissions(scriptPath, QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner));
+
+    scripts.writeEntry("behaviourOnLaunch", "execute");
+    scripts.sync();
+    QVERIFY(activate());
+    QVERIFY(!container->findChild<QDialog *>(QStringLiteral("executableScriptDialog")));
+    QTRY_VERIFY(QFile::exists(resultPath));
 }
 
 void DolphinMainWindowTest::testOpenFiles()
