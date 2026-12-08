@@ -12,8 +12,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dolphin-plugins\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-09-13 02:39+0000\n"
-"PO-Revision-Date: 2026-06-19 18:56+0300\n"
+"POT-Creation-Date: 2026-10-23 02:59+0000\n"
+"PO-Revision-Date: 2026-10-24 21:47+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -21,7 +21,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Lokalize 26.04.2\n"
+"X-Generator: Lokalize 26.08.0\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
@@ -285,7 +285,7 @@ msgstr ""
 "Bu pencerede birden çok sekme açık; çıkmak istediğinizden emin misiniz?"
 
 #: dolphinmainwindow.cpp:656 dolphinmainwindow.cpp:706
-#: views/dolphinview.cpp:2347
+#: views/dolphinview.cpp:2365
 #, kde-format
 msgid "Do not ask again"
 msgstr "Yeniden sorma"
@@ -362,15 +362,11 @@ msgstr ""
 "Yeni klasör oluşturulamıyor: Bu klasörde yeni ögeler oluşturma izniniz yok."
 
 #: dolphinmainwindow.cpp:1519
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "Cannot create new folder: You do not have permission to create items in "
-#| "this folder."
+#, kde-format
 msgctxt "@info"
 msgid "Cannot create new subfolder: Select a single folder you can write to."
 msgstr ""
-"Yeni klasör oluşturulamıyor: Bu klasörde yeni ögeler oluşturma izniniz yok."
+"Yeni alt klasör oluşturulamıyor: İçine yazabileceğiniz tek bir klasör seçin."
 
 #: dolphinmainwindow.cpp:1618
 #, kde-format
@@ -1764,7 +1760,7 @@ msgstr "Ağ Klasörü Ekle"
 #, kde-format
 msgctxt "@action:button"
 msgid "Open KDE Connect"
-msgstr "KDE Bağlan’ı Aç"
+msgstr "KDE Connect’i Aç"
 
 #: dolphinnavigatorswidgetaction.cpp:351
 #, kde-format
@@ -2068,37 +2064,37 @@ msgctxt "@info:progress"
 msgid "Sorting…"
 msgstr "Sıralama…"
 
-#: dolphinviewcontainer.cpp:679
+#: dolphinviewcontainer.cpp:684
 #, kde-format
 msgctxt "@info"
 msgid "Searching…"
 msgstr "Aranıyor…"
 
-#: dolphinviewcontainer.cpp:699
+#: dolphinviewcontainer.cpp:704
 #, kde-format
 msgctxt "@info:status"
 msgid "No items found."
 msgstr "Öge bulunamadı."
 
-#: dolphinviewcontainer.cpp:733
+#: dolphinviewcontainer.cpp:738
 #, kde-format
 msgctxt "@action"
 msgid "Open as File"
 msgstr "Dosya Olarak Aç"
 
-#: dolphinviewcontainer.cpp:750
+#: dolphinviewcontainer.cpp:755
 #, kde-kuit-format
 msgctxt "@info"
 msgid "Trying to open a file as a folder: <filename>%1</filename>"
 msgstr "Dosya, klasör olarak açılmaya çalışılıyor: <filename>%1</filename>"
 
-#: dolphinviewcontainer.cpp:914
+#: dolphinviewcontainer.cpp:921
 #, kde-format
 msgctxt "@info:status"
 msgid "Dolphin does not support web pages, the web browser has been launched"
 msgstr "Dolphin web sayfalarını desteklemiyor, web tarayıcısı başlatılıyor"
 
-#: dolphinviewcontainer.cpp:917
+#: dolphinviewcontainer.cpp:924
 #, kde-format
 msgctxt "@info:status"
 msgid ""
@@ -2106,43 +2102,43 @@ msgid ""
 msgstr ""
 "Protokol Dolphin tarafından desteklenmiyor, öntanımlı uygulama başlatıldı"
 
-#: dolphinviewcontainer.cpp:924
+#: dolphinviewcontainer.cpp:931
 #, kde-format
 msgctxt "@info:status"
 msgid "Invalid protocol '%1'"
 msgstr "Geçersiz protokol “%1”"
 
-#: dolphinviewcontainer.cpp:926
+#: dolphinviewcontainer.cpp:933
 #, kde-format
 msgctxt "@info:status"
 msgid "Invalid protocol"
 msgstr "Geçersiz protokol"
 
-#: dolphinviewcontainer.cpp:1029
+#: dolphinviewcontainer.cpp:1037
 #, kde-format
 msgctxt "@info"
 msgid "Authorization required to enter this folder."
 msgstr "Bu klasöre girebilmek için yetkilendirme gerekiyor."
 
-#: dolphinviewcontainer.cpp:1034
+#: dolphinviewcontainer.cpp:1042
 #, kde-format
 msgctxt "@action"
 msgid "Create missing folder"
 msgstr "Eksik Klasörü Oluştur"
 
-#: dolphinviewcontainer.cpp:1051
+#: dolphinviewcontainer.cpp:1059
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Create the folder at this path and open it"
 msgstr "Klasörü bu yolda oluştur ve onu aç"
 
-#: dolphinviewcontainer.cpp:1054
+#: dolphinviewcontainer.cpp:1062
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "You do not have permission to create the folder"
 msgstr "Klasörü oluşturmak için gerekli izniniz yok"
 
-#: dolphinviewcontainer.cpp:1098 dolphinviewcontainer.cpp:1101
+#: dolphinviewcontainer.cpp:1106 dolphinviewcontainer.cpp:1109
 #, kde-kuit-format
 msgid ""
 "Current location changed, <filename>%1</filename> is no longer accessible."
@@ -2561,92 +2557,92 @@ msgctxt "width × height"
 msgid "%1 × %2"
 msgstr "%1 × %2"
 
-#: kitemviews/kfileitemmodel.cpp:2703
+#: kitemviews/kfileitemmodel.cpp:2707
 #, kde-format
 msgctxt "@title:group Groups that start with a digit"
 msgid "0 - 9"
 msgstr "0–9"
 
-#: kitemviews/kfileitemmodel.cpp:2705
+#: kitemviews/kfileitemmodel.cpp:2709
 #, kde-format
 msgctxt "@title:group"
 msgid "Others"
 msgstr "Diğerleri"
 
-#: kitemviews/kfileitemmodel.cpp:2737
+#: kitemviews/kfileitemmodel.cpp:2741
 #, kde-format
 msgctxt "@title:group Size"
 msgid "Folders"
 msgstr "Klasörler"
 
-#: kitemviews/kfileitemmodel.cpp:2745
+#: kitemviews/kfileitemmodel.cpp:2749
 #, kde-format
 msgctxt "@title:group Size"
 msgid "Small"
 msgstr "Küçük"
 
-#: kitemviews/kfileitemmodel.cpp:2747
+#: kitemviews/kfileitemmodel.cpp:2751
 #, kde-format
 msgctxt "@title:group Size"
 msgid "Medium"
 msgstr "Orta"
 
-#: kitemviews/kfileitemmodel.cpp:2749
+#: kitemviews/kfileitemmodel.cpp:2753
 #, kde-format
 msgctxt "@title:group Size"
 msgid "Big"
 msgstr "Büyük"
 
-#: kitemviews/kfileitemmodel.cpp:2795
+#: kitemviews/kfileitemmodel.cpp:2799
 #, kde-format
 msgctxt "@title:group Date"
 msgid "Today"
 msgstr "Bugün"
 
-#: kitemviews/kfileitemmodel.cpp:2798
+#: kitemviews/kfileitemmodel.cpp:2802
 #, kde-format
 msgctxt "@title:group Date"
 msgid "Yesterday"
 msgstr "Dün"
 
-#: kitemviews/kfileitemmodel.cpp:2801
+#: kitemviews/kfileitemmodel.cpp:2805
 #, kde-format
 msgctxt "@title:group Date: The week day name: dddd"
 msgid "dddd"
 msgstr "gggg"
 
-#: kitemviews/kfileitemmodel.cpp:2805
+#: kitemviews/kfileitemmodel.cpp:2809
 #, kde-format
 msgctxt ""
 "Can be used to script translation of \"dddd\"with context @title:group Date"
 msgid "%1"
 msgstr "%1"
 
-#: kitemviews/kfileitemmodel.cpp:2810
+#: kitemviews/kfileitemmodel.cpp:2814
 #, kde-format
 msgctxt "@title:group Date"
 msgid "One Week Ago"
 msgstr "Bir Hafta Önce"
 
-#: kitemviews/kfileitemmodel.cpp:2813
+#: kitemviews/kfileitemmodel.cpp:2817
 #, kde-format
 msgctxt "@title:group Date"
 msgid "Two Weeks Ago"
 msgstr "İki Hafta Önce"
 
-#: kitemviews/kfileitemmodel.cpp:2816
+#: kitemviews/kfileitemmodel.cpp:2820
 #, kde-format
 msgctxt "@title:group Date"
 msgid "Three Weeks Ago"
 msgstr "Üç Hafta Önce"
 
-#: kitemviews/kfileitemmodel.cpp:2820
+#: kitemviews/kfileitemmodel.cpp:2824
 #, kde-format
 msgctxt "@title:group Date"
 msgid "Earlier this Month"
 msgstr "Bu Ayın Başlarında"
 
-#: kitemviews/kfileitemmodel.cpp:2834
+#: kitemviews/kfileitemmodel.cpp:2838
 #, kde-format
 msgctxt ""
 "@title:group Date: MMMM is full month name in current locale, and yyyy is "
@@ -2654,9 +2650,9 @@ msgctxt ""
 "similar. The ' is not shown to the user, it's there to mark a part of the "
 "text that should not be formatted as a date"
 msgid "'Yesterday' (MMMM, yyyy)"
-msgstr "“Dün” (AAAA, yyyy)"
+msgstr "'Dün' (MMMM yyyy)"
 
-#: kitemviews/kfileitemmodel.cpp:2841
+#: kitemviews/kfileitemmodel.cpp:2845
 #, kde-format
 msgctxt ""
 "Can be used to script translation of \"'Yesterday' (MMMM, yyyy)\" with "
@@ -2664,15 +2660,15 @@ msgctxt ""
 msgid "%1"
 msgstr "%1"
 
-#: kitemviews/kfileitemmodel.cpp:2854
+#: kitemviews/kfileitemmodel.cpp:2858
 #, kde-format
 msgctxt ""
 "@title:group Date: The week day name: dddd, MMMM is full month name in "
 "current locale, and yyyy is full year number."
 msgid "dddd (MMMM, yyyy)"
-msgstr "gggg (AAAA, yyyy)"
+msgstr "dddd (MMMM yyyy)"
 
-#: kitemviews/kfileitemmodel.cpp:2858
+#: kitemviews/kfileitemmodel.cpp:2862
 #, kde-format
 msgctxt ""
 "Can be used to script translation of \"dddd (MMMM, yyyy)\" with context "
@@ -2680,7 +2676,7 @@ msgctxt ""
 msgid "%1"
 msgstr "%1"
 
-#: kitemviews/kfileitemmodel.cpp:2866
+#: kitemviews/kfileitemmodel.cpp:2870
 #, kde-format
 msgctxt ""
 "@title:group Date: MMMM is full month name in current locale, and yyyy is "
@@ -2688,9 +2684,9 @@ msgctxt ""
 "similar. The ' is not shown to the user, it's there to mark a part of the "
 "text that should not be formatted as a date"
 msgid "'One Week Ago' (MMMM, yyyy)"
-msgstr "“Bir Hafta Önce” (AAAA, yyyy)"
+msgstr "'Bir Hafta Önce' (MMMM yyyy)"
 
-#: kitemviews/kfileitemmodel.cpp:2873
+#: kitemviews/kfileitemmodel.cpp:2877
 #, kde-format
 msgctxt ""
 "Can be used to script translation of \"'One Week Ago' (MMMM, yyyy)\" with "
@@ -2698,7 +2694,7 @@ msgctxt ""
 msgid "%1"
 msgstr "%1"
 
-#: kitemviews/kfileitemmodel.cpp:2887
+#: kitemviews/kfileitemmodel.cpp:2891
 #, kde-format
 msgctxt ""
 "@title:group Date: MMMM is full month name in current locale, and yyyy is "
@@ -2706,9 +2702,9 @@ msgctxt ""
 "similar. The ' is not shown to the user, it's there to mark a part of the "
 "text that should not be formatted as a date"
 msgid "'Two Weeks Ago' (MMMM, yyyy)"
-msgstr "“İki Hafta Önce” (AAAA, yyyy)"
+msgstr "'İki Hafta Önce' (MMMM yyyy)"
 
-#: kitemviews/kfileitemmodel.cpp:2894
+#: kitemviews/kfileitemmodel.cpp:2898
 #, kde-format
 msgctxt ""
 "Can be used to script translation of \"'Two Weeks Ago' (MMMM, yyyy)\" with "
@@ -2716,7 +2712,7 @@ msgctxt ""
 msgid "%1"
 msgstr "%1"
 
-#: kitemviews/kfileitemmodel.cpp:2908
+#: kitemviews/kfileitemmodel.cpp:2912
 #, kde-format
 msgctxt ""
 "@title:group Date: MMMM is full month name in current locale, and yyyy is "
@@ -2724,9 +2720,9 @@ msgctxt ""
 "similar. The ' is not shown to the user, it's there to mark a part of the "
 "text that should not be formatted as a date"
 msgid "'Three Weeks Ago' (MMMM, yyyy)"
-msgstr "“Üç Hafta Önce” (AAAA, yyyy)"
+msgstr "'Üç Hafta Önce' (MMMM yyyy)"
 
-#: kitemviews/kfileitemmodel.cpp:2915
+#: kitemviews/kfileitemmodel.cpp:2919
 #, kde-format
 msgctxt ""
 "Can be used to script translation of \"'Three Weeks Ago' (MMMM, yyyy)\" with "
@@ -2734,7 +2730,7 @@ msgctxt ""
 msgid "%1"
 msgstr "%1"
 
-#: kitemviews/kfileitemmodel.cpp:2929
+#: kitemviews/kfileitemmodel.cpp:2933
 #, kde-format
 msgctxt ""
 "@title:group Date: MMMM is full month name in current locale, and yyyy is "
@@ -2742,9 +2738,9 @@ msgctxt ""
 "similar. The ' is not shown to the user, it's there to mark a part of the "
 "text that should not be formatted as a date"
 msgid "'Earlier on' MMMM, yyyy"
-msgstr "“Daha Önce” AAAA, yyyy"
+msgstr "'Daha Önce' (MMMM yyyy)"
 
-#: kitemviews/kfileitemmodel.cpp:2936
+#: kitemviews/kfileitemmodel.cpp:2940
 #, kde-format
 msgctxt ""
 "Can be used to script translation of \"'Earlier on' MMMM, yyyy\" with "
@@ -2752,15 +2748,15 @@ msgctxt ""
 msgid "%1"
 msgstr "%1"
 
-#: kitemviews/kfileitemmodel.cpp:2950
+#: kitemviews/kfileitemmodel.cpp:2954
 #, kde-format
 msgctxt ""
 "@title:group The month and year: MMMM is full month name in current locale, "
 "and yyyy is full year number"
 msgid "MMMM, yyyy"
-msgstr "AAAA, yyyy"
+msgstr "MMMM yyyy"
 
-#: kitemviews/kfileitemmodel.cpp:2954
+#: kitemviews/kfileitemmodel.cpp:2958
 #, kde-format
 msgctxt ""
 "Can be used to script translation of \"MMMM, yyyy\" with context @title:"
@@ -2768,288 +2764,288 @@ msgctxt ""
 msgid "%1"
 msgstr "%1"
 
-#: kitemviews/kfileitemmodel.cpp:2994 kitemviews/kfileitemmodel.cpp:3007
-#: kitemviews/kfileitemmodel.cpp:3020
+#: kitemviews/kfileitemmodel.cpp:2998 kitemviews/kfileitemmodel.cpp:3011
+#: kitemviews/kfileitemmodel.cpp:3024
 #, kde-format
 msgctxt "@item:intext Access permission, concatenated"
 msgid "Read, "
 msgstr "Oku, "
 
-#: kitemviews/kfileitemmodel.cpp:2997 kitemviews/kfileitemmodel.cpp:3010
-#: kitemviews/kfileitemmodel.cpp:3023
+#: kitemviews/kfileitemmodel.cpp:3001 kitemviews/kfileitemmodel.cpp:3014
+#: kitemviews/kfileitemmodel.cpp:3027
 #, kde-format
 msgctxt "@item:intext Access permission, concatenated"
 msgid "Write, "
 msgstr "Yaz, "
 
-#: kitemviews/kfileitemmodel.cpp:3000 kitemviews/kfileitemmodel.cpp:3013
-#: kitemviews/kfileitemmodel.cpp:3026
+#: kitemviews/kfileitemmodel.cpp:3004 kitemviews/kfileitemmodel.cpp:3017
+#: kitemviews/kfileitemmodel.cpp:3030
 #, kde-format
 msgctxt "@item:intext Access permission, concatenated"
 msgid "Execute, "
 msgstr "Yürüt, "
 
-#: kitemviews/kfileitemmodel.cpp:3002 kitemviews/kfileitemmodel.cpp:3015
-#: kitemviews/kfileitemmodel.cpp:3028
+#: kitemviews/kfileitemmodel.cpp:3006 kitemviews/kfileitemmodel.cpp:3019
+#: kitemviews/kfileitemmodel.cpp:3032
 #, kde-format
 msgctxt "@item:intext Access permission, concatenated"
 msgid "Forbidden"
 msgstr "Yasak"
 
-#: kitemviews/kfileitemmodel.cpp:3030
+#: kitemviews/kfileitemmodel.cpp:3034
 #, kde-format
 msgctxt "@title:group Files and folders by permissions"
 msgid "User: %1 | Group: %2 | Others: %3"
 msgstr "Kullanıcı: %1 | Grup: %2 | Diğerleri: %3"
 
-#: kitemviews/kfileitemmodel.cpp:3120
+#: kitemviews/kfileitemmodel.cpp:3124
 msgctxt "@label"
 msgid "Name"
 msgstr "Ad"
 
-#: kitemviews/kfileitemmodel.cpp:3121
+#: kitemviews/kfileitemmodel.cpp:3125
 msgctxt "@label"
 msgid "Size"
 msgstr "Boyut"
 
-#: kitemviews/kfileitemmodel.cpp:3122
+#: kitemviews/kfileitemmodel.cpp:3126
 msgctxt "@label"
 msgid "Modified"
 msgstr "Değiştirilme"
 
-#: kitemviews/kfileitemmodel.cpp:3122 kitemviews/kfileitemmodel.cpp:3123
-#: kitemviews/kfileitemmodel.cpp:3124
+#: kitemviews/kfileitemmodel.cpp:3126 kitemviews/kfileitemmodel.cpp:3127
+#: kitemviews/kfileitemmodel.cpp:3128
 msgctxt "@tooltip"
 msgid "The date format can be selected in settings."
 msgstr "Tarih biçimi ayarlardan seçilebilir."
 
-#: kitemviews/kfileitemmodel.cpp:3123
+#: kitemviews/kfileitemmodel.cpp:3127
 msgctxt "@label"
 msgid "Created"
 msgstr "Oluşturulma"
 
-#: kitemviews/kfileitemmodel.cpp:3124
+#: kitemviews/kfileitemmodel.cpp:3128
 msgctxt "@label"
 msgid "Accessed"
 msgstr "Erişim"
 
-#: kitemviews/kfileitemmodel.cpp:3125
+#: kitemviews/kfileitemmodel.cpp:3129
 msgctxt "@label"
 msgid "Type"
 msgstr "Tür"
 
-#: kitemviews/kfileitemmodel.cpp:3126
+#: kitemviews/kfileitemmodel.cpp:3130
 msgctxt "@label"
 msgid "Rating"
 msgstr "Derecelendirme"
 
-#: kitemviews/kfileitemmodel.cpp:3127
+#: kitemviews/kfileitemmodel.cpp:3131
 msgctxt "@label"
 msgid "Tags"
 msgstr "Künyeler"
 
-#: kitemviews/kfileitemmodel.cpp:3128
+#: kitemviews/kfileitemmodel.cpp:3132
 msgctxt "@label"
 msgid "Comment"
 msgstr "Açıklama"
 
-#: kitemviews/kfileitemmodel.cpp:3129
+#: kitemviews/kfileitemmodel.cpp:3133
 msgctxt "@label"
 msgid "Title"
 msgstr "Başlık"
 
-#: kitemviews/kfileitemmodel.cpp:3129 kitemviews/kfileitemmodel.cpp:3130
-#: kitemviews/kfileitemmodel.cpp:3131 kitemviews/kfileitemmodel.cpp:3132
 #: kitemviews/kfileitemmodel.cpp:3133 kitemviews/kfileitemmodel.cpp:3134
+#: kitemviews/kfileitemmodel.cpp:3135 kitemviews/kfileitemmodel.cpp:3136
+#: kitemviews/kfileitemmodel.cpp:3137 kitemviews/kfileitemmodel.cpp:3138
 msgctxt "@label"
 msgid "Document"
 msgstr "Belge"
 
-#: kitemviews/kfileitemmodel.cpp:3130
+#: kitemviews/kfileitemmodel.cpp:3134
 msgctxt "@label"
 msgid "Author"
 msgstr "Yazar"
 
-#: kitemviews/kfileitemmodel.cpp:3131
+#: kitemviews/kfileitemmodel.cpp:3135
 msgctxt "@label"
 msgid "Publisher"
 msgstr "Yayımcı"
 
-#: kitemviews/kfileitemmodel.cpp:3132
+#: kitemviews/kfileitemmodel.cpp:3136
 msgctxt "@label"
 msgid "Page Count"
 msgstr "Sayfa Sayısı"
 
-#: kitemviews/kfileitemmodel.cpp:3133
+#: kitemviews/kfileitemmodel.cpp:3137
 msgctxt "@label"
 msgid "Word Count"
 msgstr "Sözcük Sayısı"
 
-#: kitemviews/kfileitemmodel.cpp:3134
+#: kitemviews/kfileitemmodel.cpp:3138
 msgctxt "@label"
 msgid "Line Count"
 msgstr "Satır Sayısı"
 
-#: kitemviews/kfileitemmodel.cpp:3135
+#: kitemviews/kfileitemmodel.cpp:3139
 msgctxt "@label"
 msgid "Date Photographed"
 msgstr "Fotoğrafın Çekildiği Tarih"
 
-#: kitemviews/kfileitemmodel.cpp:3135 kitemviews/kfileitemmodel.cpp:3136
-#: kitemviews/kfileitemmodel.cpp:3137 kitemviews/kfileitemmodel.cpp:3138
-#: kitemviews/kfileitemmodel.cpp:3139
+#: kitemviews/kfileitemmodel.cpp:3139 kitemviews/kfileitemmodel.cpp:3140
+#: kitemviews/kfileitemmodel.cpp:3141 kitemviews/kfileitemmodel.cpp:3142
+#: kitemviews/kfileitemmodel.cpp:3143
 msgctxt "@label"
 msgid "Image"
 msgstr "Görsel"
 
-#: kitemviews/kfileitemmodel.cpp:3136 kitemviews/kfileitemmodel.cpp:3152
+#: kitemviews/kfileitemmodel.cpp:3140 kitemviews/kfileitemmodel.cpp:3156
 msgctxt "@label width x height"
 msgid "Dimensions"
 msgstr "Boyutlar"
 
-#: kitemviews/kfileitemmodel.cpp:3137 kitemviews/kfileitemmodel.cpp:3155
+#: kitemviews/kfileitemmodel.cpp:3141 kitemviews/kfileitemmodel.cpp:3159
 msgctxt "@label"
 msgid "Height"
 msgstr "Yükseklik"
 
-#: kitemviews/kfileitemmodel.cpp:3138
+#: kitemviews/kfileitemmodel.cpp:3142
 msgctxt "@label"
 msgid "Orientation"
 msgstr "Yönelim"
 
-#: kitemviews/kfileitemmodel.cpp:3139 kitemviews/kfileitemmodel.cpp:3158
+#: kitemviews/kfileitemmodel.cpp:3143 kitemviews/kfileitemmodel.cpp:3162
 msgctxt "@label"
 msgid "Width"
 msgstr "Genişlik"
 
-#: kitemviews/kfileitemmodel.cpp:3140
+#: kitemviews/kfileitemmodel.cpp:3144
 msgctxt "@label"
 msgid "Album"
 msgstr "Albüm"
 
-#: kitemviews/kfileitemmodel.cpp:3140 kitemviews/kfileitemmodel.cpp:3141
-#: kitemviews/kfileitemmodel.cpp:3142 kitemviews/kfileitemmodel.cpp:3143
 #: kitemviews/kfileitemmodel.cpp:3144 kitemviews/kfileitemmodel.cpp:3145
 #: kitemviews/kfileitemmodel.cpp:3146 kitemviews/kfileitemmodel.cpp:3147
+#: kitemviews/kfileitemmodel.cpp:3148 kitemviews/kfileitemmodel.cpp:3149
+#: kitemviews/kfileitemmodel.cpp:3150 kitemviews/kfileitemmodel.cpp:3151
 msgctxt "@label"
 msgid "Audio"
 msgstr "Ses"
 
-#: kitemviews/kfileitemmodel.cpp:3141
+#: kitemviews/kfileitemmodel.cpp:3145
 msgctxt "@label"
 msgid "Artist"
 msgstr "Sanatçı"
 
-#: kitemviews/kfileitemmodel.cpp:3142 kitemviews/kfileitemmodel.cpp:3149
+#: kitemviews/kfileitemmodel.cpp:3146 kitemviews/kfileitemmodel.cpp:3153
 msgctxt "@label"
 msgid "Audio Codec"
 msgstr "Ses Kodlayıcısı"
 
-#: kitemviews/kfileitemmodel.cpp:3143 kitemviews/kfileitemmodel.cpp:3150
+#: kitemviews/kfileitemmodel.cpp:3147 kitemviews/kfileitemmodel.cpp:3154
 msgctxt "@label"
 msgid "Bitrate"
 msgstr "Bit Hızı"
 
-#: kitemviews/kfileitemmodel.cpp:3144 kitemviews/kfileitemmodel.cpp:3153
+#: kitemviews/kfileitemmodel.cpp:3148 kitemviews/kfileitemmodel.cpp:3157
 msgctxt "@label"
 msgid "Duration"
 msgstr "Süre"
 
-#: kitemviews/kfileitemmodel.cpp:3145
+#: kitemviews/kfileitemmodel.cpp:3149
 msgctxt "@label"
 msgid "Genre"
 msgstr "Tarz"
 
-#: kitemviews/kfileitemmodel.cpp:3146
+#: kitemviews/kfileitemmodel.cpp:3150
 msgctxt "@label"
 msgid "Release Year"
 msgstr "Yayımlanma Yılı"
 
-#: kitemviews/kfileitemmodel.cpp:3147
+#: kitemviews/kfileitemmodel.cpp:3151
 msgctxt "@label"
 msgid "Track"
 msgstr "Parça"
 
-#: kitemviews/kfileitemmodel.cpp:3148
+#: kitemviews/kfileitemmodel.cpp:3152
 msgctxt "@label"
 msgid "Aspect Ratio"
 msgstr "En–Boy Oranı"
 
-#: kitemviews/kfileitemmodel.cpp:3148 kitemviews/kfileitemmodel.cpp:3149
-#: kitemviews/kfileitemmodel.cpp:3150 kitemviews/kfileitemmodel.cpp:3151
 #: kitemviews/kfileitemmodel.cpp:3152 kitemviews/kfileitemmodel.cpp:3153
 #: kitemviews/kfileitemmodel.cpp:3154 kitemviews/kfileitemmodel.cpp:3155
 #: kitemviews/kfileitemmodel.cpp:3156 kitemviews/kfileitemmodel.cpp:3157
-#: kitemviews/kfileitemmodel.cpp:3158
+#: kitemviews/kfileitemmodel.cpp:3158 kitemviews/kfileitemmodel.cpp:3159
+#: kitemviews/kfileitemmodel.cpp:3160 kitemviews/kfileitemmodel.cpp:3161
+#: kitemviews/kfileitemmodel.cpp:3162
 msgctxt "@label"
 msgid "Video"
 msgstr "Video"
 
-#: kitemviews/kfileitemmodel.cpp:3151
+#: kitemviews/kfileitemmodel.cpp:3155
 msgctxt "@label"
 msgid "Color Space"
 msgstr "Renk Uzayı"
 
-#: kitemviews/kfileitemmodel.cpp:3154
+#: kitemviews/kfileitemmodel.cpp:3158
 msgctxt "@label"
 msgid "Frame Rate"
 msgstr "Kare Hızı"
 
-#: kitemviews/kfileitemmodel.cpp:3156
+#: kitemviews/kfileitemmodel.cpp:3160
 msgctxt "@label"
 msgid "Pixel Format"
 msgstr "Piksel Biçimi"
 
-#: kitemviews/kfileitemmodel.cpp:3157
+#: kitemviews/kfileitemmodel.cpp:3161
 msgctxt "@label"
 msgid "Video Codec"
 msgstr "Video Kodlayıcısı"
 
-#: kitemviews/kfileitemmodel.cpp:3159
+#: kitemviews/kfileitemmodel.cpp:3163
 msgctxt "@label"
 msgid "Path"
 msgstr "Yol"
 
-#: kitemviews/kfileitemmodel.cpp:3159 kitemviews/kfileitemmodel.cpp:3160
-#: kitemviews/kfileitemmodel.cpp:3161 kitemviews/kfileitemmodel.cpp:3162
 #: kitemviews/kfileitemmodel.cpp:3163 kitemviews/kfileitemmodel.cpp:3164
 #: kitemviews/kfileitemmodel.cpp:3165 kitemviews/kfileitemmodel.cpp:3166
-#: kitemviews/kfileitemmodel.cpp:3167
+#: kitemviews/kfileitemmodel.cpp:3167 kitemviews/kfileitemmodel.cpp:3168
+#: kitemviews/kfileitemmodel.cpp:3169 kitemviews/kfileitemmodel.cpp:3170
+#: kitemviews/kfileitemmodel.cpp:3171
 msgctxt "@label"
 msgid "Other"
 msgstr "Diğer"
 
-#: kitemviews/kfileitemmodel.cpp:3160
+#: kitemviews/kfileitemmodel.cpp:3164
 msgctxt "@label"
 msgid "Folder Name"
 msgstr "Klasör adı"
 
-#: kitemviews/kfileitemmodel.cpp:3161
+#: kitemviews/kfileitemmodel.cpp:3165
 msgctxt "@label"
 msgid "File Extension"
 msgstr "Dosya Uzantısı"
 
-#: kitemviews/kfileitemmodel.cpp:3162
+#: kitemviews/kfileitemmodel.cpp:3166
 msgctxt "@label"
 msgid "Deletion Time"
 msgstr "Silme Zamanı"
 
-#: kitemviews/kfileitemmodel.cpp:3163
+#: kitemviews/kfileitemmodel.cpp:3167
 msgctxt "@label"
 msgid "Link Destination"
 msgstr "Bağlantı Hedefi"
 
-#: kitemviews/kfileitemmodel.cpp:3164
+#: kitemviews/kfileitemmodel.cpp:3168
 msgctxt "@label"
 msgid "Downloaded From"
 msgstr "İndirildiği Yer"
 
-#: kitemviews/kfileitemmodel.cpp:3165
+#: kitemviews/kfileitemmodel.cpp:3169
 msgctxt "@label"
 msgid "Permissions"
 msgstr "İzinler"
 
-#: kitemviews/kfileitemmodel.cpp:3165
+#: kitemviews/kfileitemmodel.cpp:3169
 msgctxt "@tooltip"
 msgid ""
 "The permission format can be changed in settings. Options are Symbolic, "
@@ -3058,17 +3054,17 @@ msgstr ""
 "İzin biçimi ayarlardan seçilebilir. Seçenekler: Sembolik, Sayısal (Sekizlik) "
 "veya Birleşik"
 
-#: kitemviews/kfileitemmodel.cpp:3166
+#: kitemviews/kfileitemmodel.cpp:3170
 msgctxt "@label"
 msgid "Owner"
 msgstr "Sahibi"
 
-#: kitemviews/kfileitemmodel.cpp:3167
+#: kitemviews/kfileitemmodel.cpp:3171
 msgctxt "@label"
 msgid "User Group"
 msgstr "Kullanıcı Grubu"
 
-#: kitemviews/kfileitemmodel.cpp:3268
+#: kitemviews/kfileitemmodel.cpp:3272
 #, kde-format
 msgctxt "@info:status"
 msgid "Unknown error."
@@ -3113,10 +3109,12 @@ msgid "File Manager"
 msgstr "Dosya Yöneticisi"
 
 #: main.cpp:100
-#, kde-format
+#, fuzzy, kde-format
+#| msgctxt "@info:credit"
+#| msgid "© 2006–%1 The Dolphin Developers"
 msgctxt "@info:credit"
 msgid "© 2006–2025 The Dolphin Developers"
-msgstr "© 2006–2025 Dolphin Geliştiricileri"
+msgstr "© 2006–%1 Dolphin Geliştiricileri"
 
 #: main.cpp:102
 #, kde-format
@@ -3712,7 +3710,7 @@ msgstr ""
 "application> ve <application>ripgrep-all</application>, eğer kuruluylarsa "
 "arama deneyiminizi iyileştirebilir. Özellikle <application>ripgrep-all</"
 "application>, daha çok dosya türünde aramayı etkinleştirir (örneğin, pdf, "
-"docx, sqlite, jpg, film altyazıları (mkv, mp4)).</para><para>Bu arama "
+"docx, sqlite, jpg, film alt yazıları (mkv, mp4)).</para><para>Bu arama "
 "araçlarının nasıl çağrılacağı, bir betik dosyası düzenlenerek "
 "yapılandırılabilir. Kendi kopyanızı düzenlemeden önce onu, <filename>%2</"
 "filename> konumundan <filename>%3</filename> konumuna kopyalayın. Herhangi "
@@ -3838,19 +3836,19 @@ msgstr "Aç: %1"
 #, kde-format
 msgctxt "@action:button"
 msgid "Install KFind…"
-msgstr "K Bul’u Kur…"
+msgstr "KFind’ı Kur…"
 
 #: search/popup.cpp:368
 #, kde-kuit-format
 msgctxt "@info"
 msgid "<application>KFind</application> installed successfully."
-msgstr "<application>K Bul</application> uygulaması başarıyla kuruldu."
+msgstr "<application>KFind</application> uygulaması başarıyla kuruldu."
 
 #: search/popup.cpp:372
 #, kde-format
 msgctxt "@info:status"
 msgid "Installing KFind"
-msgstr "K Bul kuruluyor…"
+msgstr "KFind kuruluyor…"
 
 #: search/selectors/dateselector.cpp:59
 #, kde-format
@@ -5023,7 +5021,9 @@ msgid "Switching to act as an administrator"
 msgstr "Yönetici gibi davranmaya geçerken"
 
 #: settings/interface/confirmationssettingspage.cpp:70
-#, kde-format
+#, fuzzy, kde-format
+#| msgctxt "@option:check Ask for confirmation when"
+#| msgid "Renaming a file will change its type"
 msgctxt "@option:check Ask for confirmation in Dolphin when"
 msgid "Renaming a file will change its type"
 msgstr "Dosyayı yeniden adlandırmak dosyanın türünü değiştirir"
@@ -6103,13 +6103,13 @@ msgstr "Klasörler: %1"
 #, kde-kuit-format
 msgctxt "@info"
 msgid "<application>Filelight</application> installed successfully."
-msgstr "<application>Dosya Feneri</application> uygulaması başarıyla kuruldu."
+msgstr "<application>Filelight</application> uygulaması başarıyla kuruldu."
 
 #: statusbar/diskspaceusagemenu.cpp:55
 #, kde-format
 msgctxt "@info:status"
 msgid "Installing Filelight…"
-msgstr "Dosya Feneri kuruluyor…"
+msgstr "Filelight kuruluyor…"
 
 #: statusbar/diskspaceusagemenu.cpp:86
 #, kde-format
@@ -6152,7 +6152,7 @@ msgstr ""
 #, kde-format
 msgctxt "@action:button"
 msgid "Install Filelight…"
-msgstr "Dosya Feneri’ni Kur…"
+msgstr "Filelight’ı Kur…"
 
 #: statusbar/dolphinstatusbar.cpp:68
 #, kde-format
@@ -6279,7 +6279,7 @@ msgstr "Öntanımlı"
 msgid "Reload"
 msgstr "Yeniden Yükle"
 
-#: views/dolphinview.cpp:774
+#: views/dolphinview.cpp:775
 #, kde-format
 msgctxt "@info:status"
 msgid "1 folder selected"
@@ -6287,7 +6287,7 @@ msgid_plural "%1 folders selected"
 msgstr[0] "1 klasör seçili"
 msgstr[1] "%1 klasör seçili"
 
-#: views/dolphinview.cpp:775
+#: views/dolphinview.cpp:776
 #, kde-format
 msgctxt "@info:status"
 msgid "1 file selected"
@@ -6295,7 +6295,7 @@ msgid_plural "%1 files selected"
 msgstr[0] "1 dosya seçili"
 msgstr[1] "%1 dosya seçili"
 
-#: views/dolphinview.cpp:777
+#: views/dolphinview.cpp:778
 #, kde-format
 msgctxt "@info:status"
 msgid "1 folder"
@@ -6303,7 +6303,7 @@ msgid_plural "%1 folders"
 msgstr[0] "1 klasör"
 msgstr[1] "%1 klasör"
 
-#: views/dolphinview.cpp:778
+#: views/dolphinview.cpp:779
 #, kde-format
 msgctxt "@info:status"
 msgid "1 file"
@@ -6311,38 +6311,38 @@ msgid_plural "%1 files"
 msgstr[0] "1 dosya"
 msgstr[1] "%1 dosya"
 
-#: views/dolphinview.cpp:782
+#: views/dolphinview.cpp:783
 #, kde-format
 msgctxt "@info:status folders, files (size)"
 msgid "%1, %2 (%3)"
 msgstr "%1, %2 (%3)"
 
-#: views/dolphinview.cpp:784
+#: views/dolphinview.cpp:785
 #, kde-format
 msgctxt "@info:status files (size)"
 msgid "%1 (%2)"
 msgstr "%1 (%2)"
 
-#: views/dolphinview.cpp:788
+#: views/dolphinview.cpp:789
 #, kde-format
 msgctxt "@info:status"
 msgid "0 folders, 0 files"
 msgstr "0 klasör, 0 dosya"
 
-#: views/dolphinview.cpp:1030 views/dolphinview.cpp:1039
+#: views/dolphinview.cpp:1031 views/dolphinview.cpp:1040
 #, kde-format
 msgctxt "<filename> copy"
 msgid "%1 copy"
 msgstr "%1 kopyası"
 
-#: views/dolphinview.cpp:1225
+#: views/dolphinview.cpp:1243
 #, kde-format
 msgid "Are you sure you want to open 1 item?"
 msgid_plural "Are you sure you want to open %1 items?"
 msgstr[0] "%1 ögeyi açmak istediğinizden emin misiniz?"
 msgstr[1] "%1 ögeyi açmak istediğinizden emin misiniz?"
 
-#: views/dolphinview.cpp:1230
+#: views/dolphinview.cpp:1248
 #, kde-format
 msgctxt "@action:button"
 msgid "Open %1 Item"
@@ -6350,43 +6350,43 @@ msgid_plural "Open %1 Items"
 msgstr[0] "%1 Ögeyi Aç"
 msgstr[1] "%1 Ögeyi Aç"
 
-#: views/dolphinview.cpp:1364
+#: views/dolphinview.cpp:1382
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Side Padding"
 msgstr "Kenar Dolgusu"
 
-#: views/dolphinview.cpp:1368
+#: views/dolphinview.cpp:1386
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Automatic Column Widths"
 msgstr "Otomatik Sütun Genişliği"
 
-#: views/dolphinview.cpp:1373
+#: views/dolphinview.cpp:1391
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Custom Column Widths"
 msgstr "Özel Sütun Genişlikleri"
 
-#: views/dolphinview.cpp:2117
+#: views/dolphinview.cpp:2135
 #, kde-format
 msgctxt "@info:status"
 msgid "Trash operation completed."
 msgstr "Silme işlemi tamamlandı."
 
-#: views/dolphinview.cpp:2127
+#: views/dolphinview.cpp:2145
 #, kde-format
 msgctxt "@info:status"
 msgid "Delete operation completed."
 msgstr "Silme işlemi tamamlandı."
 
-#: views/dolphinview.cpp:2295
+#: views/dolphinview.cpp:2313
 #, kde-format
 msgctxt "@action:button"
 msgid "Rename and Hide"
 msgstr "Yeniden Adlandır ve Gizle"
 
-#: views/dolphinview.cpp:2299
+#: views/dolphinview.cpp:2317
 #, kde-format
 msgid ""
 "Adding a dot to the beginning of this file's name will hide it from view.\n"
@@ -6395,7 +6395,7 @@ msgstr ""
 "Bu dosyanın adının başına bir nokta eklemek onu görünümden gizleyecektir.\n"
 "Hâlâ yeniden adlandırmak istiyor musunuz?"
 
-#: views/dolphinview.cpp:2301
+#: views/dolphinview.cpp:2319
 #, kde-format
 msgid ""
 "Adding a dot to the beginning of this folder's name will hide it from view.\n"
@@ -6404,23 +6404,23 @@ msgstr ""
 "Bu klasörün adının başına bir nokta eklemek onu görünümden gizleyecektir.\n"
 "Hâlâ yeniden adlandırmak istiyor musunuz?"
 
-#: views/dolphinview.cpp:2303
+#: views/dolphinview.cpp:2321
 #, kde-format
 msgid "Hide this File?"
 msgstr "Bu dosya gizlensin mi?"
 
-#: views/dolphinview.cpp:2303
+#: views/dolphinview.cpp:2321
 #, kde-format
 msgid "Hide this Folder?"
 msgstr "Bu klasör gizlensin mi?"
 
-#: views/dolphinview.cpp:2324
+#: views/dolphinview.cpp:2342
 #, kde-format
 msgctxt "@action:button"
 msgid "Rename"
 msgstr "Yeniden Adlandır"
 
-#: views/dolphinview.cpp:2334
+#: views/dolphinview.cpp:2352
 #, kde-format
 msgid ""
 "This will make the file type unknown.\n"
@@ -6432,7 +6432,7 @@ msgstr ""
 "Dosyanın içeriği değişmez; ancak uygulamalar artık onu tanıyamayabilir.\n"
 "Hâlâ yeniden adlandırmak istiyor musunuz?"
 
-#: views/dolphinview.cpp:2338
+#: views/dolphinview.cpp:2356
 #, kde-format
 msgid ""
 "This will change the file type from \"%1\" to \"%2\".\n"
@@ -6444,100 +6444,100 @@ msgstr ""
 "Dosyanın içeriği değişmez; ancak uygulamalar artık onu tanıyamayabilir.\n"
 "Hâlâ yeniden adlandırmak istiyor musunuz?"
 
-#: views/dolphinview.cpp:2344
+#: views/dolphinview.cpp:2362
 #, kde-format
 msgctxt "@title:window"
 msgid "Change File Type"
 msgstr "Dosya Türünü Değiştir"
 
-#: views/dolphinview.cpp:2388
+#: views/dolphinview.cpp:2406
 #, kde-format
 msgctxt "@info:status"
 msgid "The location is empty."
 msgstr "Konum boş."
 
-#: views/dolphinview.cpp:2390
+#: views/dolphinview.cpp:2408
 #, kde-format
 msgctxt "@info:status"
 msgid "The location '%1' is invalid."
 msgstr "“%1” konumu geçersiz."
 
-#: views/dolphinview.cpp:2780
+#: views/dolphinview.cpp:2798
 #, kde-format
 msgid "Loading…"
 msgstr "Yükleniyor…"
 
-#: views/dolphinview.cpp:2809
+#: views/dolphinview.cpp:2827
 #, kde-format
 msgid "Loading canceled"
 msgstr "Yükleme iptal edildi"
 
-#: views/dolphinview.cpp:2811
+#: views/dolphinview.cpp:2829
 #, kde-format
 msgid "No items matching the filter"
 msgstr "Süzgeçle eşleşen öge yok"
 
-#: views/dolphinview.cpp:2813
+#: views/dolphinview.cpp:2831
 #, kde-format
 msgid "No items matching the search"
 msgstr "Aramayla eşleşen öge yok"
 
-#: views/dolphinview.cpp:2815
+#: views/dolphinview.cpp:2833
 #, kde-format
 msgid "Trash is empty"
 msgstr "Çöp kutusu boş"
 
-#: views/dolphinview.cpp:2818
+#: views/dolphinview.cpp:2836
 #, kde-format
 msgid "No tags"
 msgstr "Künye yok"
 
-#: views/dolphinview.cpp:2821
+#: views/dolphinview.cpp:2839
 #, kde-format
 msgid "No files tagged with \"%1\""
 msgstr "“%1” ile künyelenmiş hiçbir dosya yok"
 
-#: views/dolphinview.cpp:2825
+#: views/dolphinview.cpp:2843
 #, kde-format
 msgid "No recently used items"
 msgstr "Yakın zamanda kullanılan öge yok"
 
-#: views/dolphinview.cpp:2827
+#: views/dolphinview.cpp:2845
 #, kde-format
 msgid "No shared folders found"
 msgstr "Paylaşılan klasör bulunamadı"
 
-#: views/dolphinview.cpp:2829
+#: views/dolphinview.cpp:2847
 #, kde-format
 msgid "No relevant network resources found"
 msgstr "İlgili ağ kaynağı bulunamadı"
 
-#: views/dolphinview.cpp:2831
+#: views/dolphinview.cpp:2849
 #, kde-format
 msgid "No MTP-compatible devices found"
 msgstr "MTP uyumlu aygıt bulunamadı"
 
-#: views/dolphinview.cpp:2833
+#: views/dolphinview.cpp:2851
 #, kde-format
 msgid "No Apple devices found"
 msgstr "Bulunan Apple aygıtı yok"
 
-#: views/dolphinview.cpp:2836
+#: views/dolphinview.cpp:2854
 #, kde-format
 msgid "No KDE Connect devices found"
-msgstr "Bulunan KDE Bağlan aygıtı yok"
+msgstr "Bulunan KDE Connect aygıtı yok"
 
-#: views/dolphinview.cpp:2838
+#: views/dolphinview.cpp:2856
 #, kde-format
 msgid "No storage found on this device"
 msgstr "Bu aygıtta bulunan depolama yok"
 
-#: views/dolphinview.cpp:2841
+#: views/dolphinview.cpp:2859
 #, kde-format
 msgid "No Bluetooth devices found"
 msgstr "Bulunan Bluetooth aygıtı yok"
 
-#: views/dolphinview.cpp:2843
+#: views/dolphinview.cpp:2861
 #, kde-format
 msgid "Folder is empty"
 msgstr "Klasör boş"
@@ -6549,12 +6549,10 @@ msgid "Create Folder…"
 msgstr "Klasör Oluştur…"
 
 #: views/dolphinviewactionhandler.cpp:95
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Create Folder…"
+#, kde-format
 msgctxt "@action"
 msgid "Create Subfolder…"
-msgstr "Klasör Oluştur…"
+msgstr "Alt Klasör Oluştur…"
 
 #: views/dolphinviewactionhandler.cpp:103
 #, kde-format
@@ -6879,7 +6877,9 @@ msgid "Restore to Defaults"
 msgstr "Öntanımlılara Sıfırla"
 
 #: views/dolphinviewactionhandler.cpp:404
-#, kde-format
+#, fuzzy, kde-format
+#| msgctxt "info:tooltip"
+#| msgid "Restore View Settings to Default Values"
 msgctxt "info:tooltip"
 msgid "Restore View Settings to Defaults Value"
 msgstr "Görünüm ayarlarını öntanımlı değerlere sıfırla"
@@ -7059,6 +7059,75 @@ msgstr "Yakınlaştır"
 msgctxt "@action:intoolbar"
 msgid "Zoom"
 msgstr "Yakınlaştır"
+
+#~ msgctxt "@action:intoolbar Splits both views into separate tabs"
+#~ msgid "Split View To Tabs"
+#~ msgstr "Görünümü Sekmelere Böl"
+
+#~ msgctxt "@info:whatsthis"
+#~ msgid ""
+#~ "If the view has been split, this will move both views to tabs and close "
+#~ "split view."
+#~ msgstr ""
+#~ "Görünüm bölünmüşse bu, her bir görünümü sekmelere taşır ve görünmüş "
+#~ "bölünümü kapatır."
+
+#~ msgctxt "@action Split view name in configuration dialogs"
+#~ msgid "Split View: Close Left Pane"
+#~ msgstr "Görünümü Böl: Sol Bölmeyi Kapat"
+
+#~ msgctxt "@action Split view name in configuration dialogs"
+#~ msgid "Split View: Close Right Pane"
+#~ msgstr "Görünümü Böl: Sağ Bölmeyi Kapat"
+
+#~ msgctxt "@action Split view name in configuration dialogs"
+#~ msgid "Split View"
+#~ msgstr "Görünümü Böl"
+
+#~ msgctxt "@info:tooltip"
+#~ msgid "Open a new tab"
+#~ msgstr "Yeni bir sekme aç"
+
+#~ msgctxt "@action:button"
+#~ msgid "Open with %1"
+#~ msgstr "%1 ile Aç"
+
+#~ msgid "Place the items closer together"
+#~ msgstr "Ögeleri birbirine yakın yerleştir"
+
+#~ msgctxt "@option:check Ask for confirmation when"
+#~ msgid "Renaming a file or folder will hide it"
+#~ msgstr "Dosyayı veya klasörü yeniden adlandırmak onu gizler"
+
+#~ msgctxt "@option:check"
+#~ msgid "Limit to home directory when inside it"
+#~ msgstr "İçindeyken ana klasöre sınırla"
+
+#~ msgctxt "@label:checkbox"
+#~ msgid "Folders Panel:"
+#~ msgstr "Klasörler paneli:"
+
+#~ msgctxt "@option:check Icons view item spacing"
+#~ msgid "Compact"
+#~ msgstr "Sıkışık"
+
+#~ msgctxt "@info:tooltip"
+#~ msgid "Places the items closer together, so that more of them fit in a row."
+#~ msgstr ""
+#~ "Ögeleri birbirine daha yakın yerleştirin ki, bir satıra daha fazla öge "
+#~ "sığsın."
+
+#~ msgctxt "@label:checkbox"
+#~ msgid "Spacing:"
+#~ msgstr "Boşluklandırma:"
+
+#~ msgctxt "@item:intable, Heading of a list of fields and sorting options"
+#~ msgid "Sorting"
+#~ msgstr "Sıralama"
+
+#~ msgctxt "@item:intable, Heading of a list of fields and grouping options"
+#~ msgid "Grouping"
+#~ msgstr "Gruplama"
 
 #~ msgid "Use tab for switching between right and left view"
 #~ msgstr ""
