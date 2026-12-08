@@ -1,7 +1,7 @@
 # Dolphin Plus
 
 Development checkout for an independently installed Dolphin-derived file manager.
-Based on Dolphin 26.08.2, with separate application settings, sessions, D-Bus
+Based on Dolphin 26.08.3, with separate application settings, sessions, D-Bus
 routing, folder-view preferences, bookmarks, and private core libraries.
 See [Dolphin Plus development](DOLPHIN-PLUS.md) for build, launch, and verification
 instructions. Native sibling navigation and an integrated image viewer are

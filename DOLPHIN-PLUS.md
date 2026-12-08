@@ -3,11 +3,11 @@
 ## Baseline
 
 - Upstream: https://invent.kde.org/system/dolphin.git (remote: `upstream`).
-- Release: `v26.08.2`.
-- Commit: `f19f070e7dc140213a2c6dd5d11f26122c89e1a0`.
-- Full upstream Git history is retained. No publishing remote is configured.
-- The checkout starts at the release tag in detached HEAD state. Create a working
-  branch before making commits; no project commits have been created during setup.
+- Release: `v26.08.3`.
+- Commit: `2fdee206603fd3a21928984e9a3d404e82ae9890`.
+- Full upstream Git history is retained.
+- Dolphin Plus was introduced on `v26.08.2`
+  (`f19f070e7dc140213a2c6dd5d11f26122c89e1a0`) and merged forward to this release.
 - Keep upstream attribution and licenses. Distribution must comply with the
   applicable licenses; renaming the application does not change those obligations.
 
@@ -114,7 +114,7 @@ CMake 4.4.4, and GCC 16.2.1. KF6DocTools, PackageKitQt6, Ruby test-unit, and
 SeleniumWebDriverATSPI were unavailable. These limit documentation generation,
 software-manager integration, and test coverage, but do not block configuration.
 
-The minimum Baloo Widgets version is explicitly 26.08.1. The 26.08.1-to-26.08.2
+The minimum Baloo Widgets version is explicitly 26.08.1. The 26.08.1-to-26.08.3
 source changes introduce no new Baloo-facing API use; the fork builds with the
 host's 26.08.1 library and retains the information panel. This is a dependency
 floor, not a claim that future Dolphin versions will work with the same library.
